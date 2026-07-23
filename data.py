@@ -16,6 +16,4 @@ TAXI_TARIFFS = {
     "Глянцевый": "Если нужно блистать",
 }
 
-PHONE_NUMBER = "+71234567890"
-
 SAME_ADDRESS_EXPECTED_TEXT = "Авто Бесплатно В пути 0 мин."

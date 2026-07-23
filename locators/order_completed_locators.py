@@ -19,3 +19,4 @@ class OrderCompletedLocators:
     ORDER_DETAILS_CONTENT = By.CSS_SELECTOR, '.order-details-content'
     TRIP_COST = By.CSS_SELECTOR, '.order-details-row:last-child .o-d-sh'
     CLOSE_BUTTON = By.CSS_SELECTOR, '.close-button'
+    ORDER_SHOWN = By.XPATH, '//div[contains(@class,"order")][contains(@class,"shown")]'

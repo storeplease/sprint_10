@@ -2,7 +2,6 @@ import allure
 from selenium.webdriver import ActionChains
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.support.ui import WebDriverWait
 
 from locators.taxi_order_locators import TaxiOrderLocators
 from pages.base_page import BasePage
@@ -13,12 +12,12 @@ class TaxiOrderPage(BasePage):
     @allure.step("Проверить, что все 6 тарифов отображаются")
     def is_all_tariffs_displayed(self):
         self.wait.until(lambda d: len(d.find_elements(*TaxiOrderLocators.TARIFF_CARD)) >= 6)
-        cards = self.driver.find_elements(*TaxiOrderLocators.TARIFF_CARD)
-        return len(cards) == 6
+        cards = self.get_element_count(TaxiOrderLocators.TARIFF_CARD)
+        return cards == 6
 
     @allure.step("Получить название активного тарифа")
     def get_active_tariff_name(self):
-        active_tcard = self.driver.find_element(*TaxiOrderLocators.TCARD_ACTIVE)
+        active_tcard = self.find_element_with_wait(TaxiOrderLocators.TCARD_ACTIVE)
         return active_tcard.find_element(*TaxiOrderLocators.TCARD_TITLE).text
 
     @allure.step("Выбрать тариф '{tariff_name}'")
@@ -32,13 +31,13 @@ class TaxiOrderPage(BasePage):
         self.select_tariff(tariff_name)
         card_locator = TaxiOrderLocators.tariff_card_locator(tariff_name)
         self.scroll_to_element(card_locator)
-        card = self.driver.find_element(*card_locator)
-        icon = card.find_element(By.CSS_SELECTOR, '.i-button')
+        card = self.find_element_with_wait(card_locator)
+        icon = card.find_element(*TaxiOrderLocators.I_BUTTON)
         try:
             ActionChains(self.driver).move_to_element(icon).perform()
         except Exception:
             pass
-        WebDriverWait(self.driver, 5, poll_frequency=0.2).until(lambda d: any(
+        self.wait_for_condition(lambda d: any(
             "show" in t.get_attribute("class")
             for t in d.find_elements(*TaxiOrderLocators.I_FLOATING_TOOLTIP)
         ))
@@ -47,12 +46,12 @@ class TaxiOrderPage(BasePage):
     def is_tariff_tooltip_displayed(self):
         return any(
             "show" in t.get_attribute("class")
-            for t in self.driver.find_elements(*TaxiOrderLocators.I_FLOATING_TOOLTIP)
+            for t in self.find_elements_with_wait(TaxiOrderLocators.I_FLOATING_TOOLTIP)
         )
 
     @allure.step("Получить текст описания тарифа")
     def get_tariff_tooltip_text(self):
-        for t in self.driver.find_elements(*TaxiOrderLocators.I_FLOATING_TOOLTIP):
+        for t in self.find_elements_with_wait(TaxiOrderLocators.I_FLOATING_TOOLTIP):
             if "show" in t.get_attribute("class"):
                 return t.find_element(*TaxiOrderLocators.I_DPREFIX).text
         return ""

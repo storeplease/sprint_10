@@ -1,5 +1,4 @@
 import allure
-from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 
 from locators.order_completed_locators import OrderCompletedLocators
@@ -31,7 +30,7 @@ class OrderCompletedPage(BasePage):
     @allure.step("Получить стоимость из секции Ещё про поездку")
     def get_trip_details_cost(self):
         self.wait.until(EC.presence_of_element_located(OrderCompletedLocators.TRIP_COST))
-        return self.driver.find_element(*OrderCompletedLocators.TRIP_COST).get_attribute("innerHTML")
+        return self.find_element_present(OrderCompletedLocators.TRIP_COST).get_attribute("innerHTML")
 
     @allure.step("Нажать кнопку Отмена")
     def click_cancel_button(self):
@@ -40,7 +39,7 @@ class OrderCompletedPage(BasePage):
     @allure.step("Проверить, что окно заказа закрыто")
     def is_order_window_closed(self):
         try:
-            self.driver.find_element(By.XPATH, '//div[contains(@class,"order")][contains(@class,"shown")]')
+            self.find_element_with_wait(OrderCompletedLocators.ORDER_SHOWN)
             return False
         except Exception:
             return True

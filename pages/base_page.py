@@ -18,6 +18,16 @@ class BasePage:
         self.wait.until(EC.visibility_of_element_located(locator))
         return self.driver.find_element(*locator)
 
+    @allure.step("Найти элементы {locator}")
+    def find_elements_with_wait(self, locator):
+        self.wait.until(EC.presence_of_element_located(locator))
+        return self.driver.find_elements(*locator)
+
+    @allure.step("Найти элемент {locator} (presence)")
+    def find_element_present(self, locator):
+        self.wait.until(EC.presence_of_element_located(locator))
+        return self.driver.find_element(*locator)
+
     @allure.step("Кликнуть по элементу {locator}")
     def click_to_element(self, locator):
         self.wait.until(EC.element_to_be_clickable(locator))
@@ -78,3 +88,11 @@ class BasePage:
     @allure.step("Дождаться исчезновения элемента {locator}")
     def wait_for_element_disappear(self, locator):
         self.wait.until(EC.invisibility_of_element_located(locator))
+
+    @allure.step("Получить количество элементов {locator}")
+    def get_element_count(self, locator):
+        return len(self.driver.find_elements(*locator))
+
+    @allure.step("Дождаться выполнения условия")
+    def wait_for_condition(self, condition, timeout=5):
+        WebDriverWait(self.driver, timeout).until(condition)

@@ -65,7 +65,7 @@ class MainPage(BasePage):
 
     @allure.step("Получить количество видимых типов транспорта")
     def get_transport_type_count(self):
-        return len(self.driver.find_elements(*MainPageLocators.TYPE_ITEMS))
+        return self.get_element_count(MainPageLocators.TYPE_ITEMS)
 
     @allure.step("Проверить, что кнопка Вызвать такси активна")
     def is_call_taxi_button_displayed(self):

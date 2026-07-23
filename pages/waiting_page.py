@@ -1,6 +1,5 @@
 import allure
 from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.support.ui import WebDriverWait
 
 from locators.waiting_locators import WaitingLocators
 from pages.base_page import BasePage
@@ -26,6 +25,7 @@ class WaitingPage(BasePage):
 
     @allure.step("Дождаться окончания таймера поиска машины")
     def wait_for_search_to_finish(self):
-        WebDriverWait(self.driver, 60).until(
-            EC.invisibility_of_element_located(WaitingLocators.ORDER_HEADER_TIME)
+        self.wait_for_condition(
+            EC.invisibility_of_element_located(WaitingLocators.ORDER_HEADER_TIME),
+            timeout=60
         )

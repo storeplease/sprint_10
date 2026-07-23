@@ -1,5 +1,6 @@
 import allure
 import pytest
+from data import ADR_FROM, ADR_TO
 
 from pages.main_page import MainPage
 
@@ -11,6 +12,6 @@ class TestRouteRendering:
     @allure.description("При вводе двух разных адресов на карте отображаются две точки начала и конца маршрута")
     def test_two_points_on_map(self, driver):
         main_page = MainPage(driver)
-        main_page.enter_address_from("Хамовнический вал, 34")
-        main_page.enter_address_to("Зубовский бульвар, 37")
+        main_page.enter_address_from(ADR_FROM)
+        main_page.enter_address_to(ADR_TO)
         assert main_page.is_route_selection_visible()

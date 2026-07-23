@@ -1,7 +1,6 @@
 import allure
 import pytest
 
-from data import PHONE_NUMBER
 from pages.waiting_page import WaitingPage
 from pages.order_completed_page import OrderCompletedPage
 
@@ -13,7 +12,6 @@ class TestTaxiFullFlow:
     @allure.description("После заказа отображается окно ожидания с элементами по ТЗ")
     def test_full_taxi_order_flow(self, open_taxi_order):
         open_taxi_order.select_tariff("Рабочий")
-        open_taxi_order.input_phone(PHONE_NUMBER)
         open_taxi_order.check_laptop_table()
         open_taxi_order.click_order_button()
         waiting_page = WaitingPage(open_taxi_order.driver)
@@ -26,7 +24,6 @@ class TestTaxiFullFlow:
     @allure.description("После окончания таймера отображается окно совершённого заказа с элементами по ТЗ")
     def test_order_completed_after_waiting(self, open_taxi_order):
         open_taxi_order.select_tariff("Рабочий")
-        open_taxi_order.input_phone(PHONE_NUMBER)
         open_taxi_order.check_laptop_table()
         open_taxi_order.click_order_button()
         waiting_page = WaitingPage(open_taxi_order.driver)
@@ -40,7 +37,6 @@ class TestTaxiFullFlow:
     @allure.description("В блоке Ещё про поездку указана стоимость, соответствующая выбранному тарифу")
     def test_details_cost_matches_tariff(self, open_taxi_order):
         open_taxi_order.select_tariff("Рабочий")
-        open_taxi_order.input_phone(PHONE_NUMBER)
         open_taxi_order.check_laptop_table()
         open_taxi_order.click_order_button()
         waiting_page = WaitingPage(open_taxi_order.driver)
@@ -53,7 +49,6 @@ class TestTaxiFullFlow:
     @allure.description("При нажатии кнопки Отмена окно заказа закрывается")
     def test_cancel_closes_window(self, open_taxi_order):
         open_taxi_order.select_tariff("Рабочий")
-        open_taxi_order.input_phone(PHONE_NUMBER)
         open_taxi_order.check_laptop_table()
         open_taxi_order.click_order_button()
         completed_page = OrderCompletedPage(open_taxi_order.driver)
